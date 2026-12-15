@@ -1,0 +1,15 @@
+# Build and report directories
+cov_build/
+html_report/
+Reports/cov_build/
+Reports/html_report/
+
+# Compiled binaries and gcov/gcovr coverage artifacts
+*.out
+*.gcov
+*.gcda
+*.gcno
+Reports/*.gcov
+Reports/*.gcda
+Reports/*.gcno
+

@@ -1,0 +1,10 @@
+Checking Src/safety.c ...
+1/2 files checked 56% done
+Checking Src/safety.h ...
+2/2 files checked 100% done
+Src/safety.c:5:6: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-8.7]
+bool safety_estop_stop(bool estop_pressed)
+     ^
+Src/safety.c:11:6: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-8.7]
+bool safety_speed_stop(bool near_person, int32_t speed_mm_s)
+     ^
