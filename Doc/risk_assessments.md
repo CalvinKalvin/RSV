@@ -2,7 +2,7 @@
 
 #System Defintion:
 ## 1. System Definition
-* System: Emergency Stop (E-stop) push button and safe speed monitoring.
+* System: Emergency Stop (E-stop) push button, safe speed monitoring and latched stop with manual reset.
 * Intended Use:  Automated pick-and-place and light assembly tasks.
 * Users / Persons at Risk:  Machine operators loading/unloading parts, maintenance technicians, and nearby line workers.
 
@@ -31,6 +31,17 @@ SIL : 2
 **P1:** the operator can step back or react in time. 
 
 Path `S2 -> F2 -> P1` 
+
+Performances Level :  PL D
+SIL : 2 .
+
+**H-03:** The robot restarts on its own after a stop while an operator or technician is still in the hazard zone. 
+
+**S2:** Unexpected movement, causes serious injury. 
+**F1:** Restart after a stop happens only occasionally. 
+**P2:** the operator does not expect the movement, avoiding harm is scarcely possible. 
+
+Path `S2 -> F1 -> P2` 
 
 Performances Level :  PL D
 SIL : 2 .
