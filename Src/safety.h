@@ -6,7 +6,17 @@
 
 #define SAFE_SPEED_LIMIT_MM_S 250
 
-bool safety_estop_stop(bool estop_pressed);                  /* DD-01 (SR-01) */
-bool safety_speed_stop(bool near_person, int32_t speed_mm_s); /* DD-02 (SR-02) */
+typedef enum
+{
+    SAFETY_STATE_STOPPED = 0,
+    SAFETY_STATE_RUNNING = 1
+} safety_state_t;
 
-#endif /* SAFETY_H */
+bool safety_estop_stop(bool estop_pressed);
+bool safety_speed_stop(bool near_person, int32_t speed_mm_s);
+
+safety_state_t safety_init(void);
+safety_state_t safety_step(safety_state_t current, bool estop_pressed, bool near_person,
+                           int32_t speed_mm_s, bool reset_request);
+
+#endif

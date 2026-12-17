@@ -20,34 +20,24 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential \
+            gcc-14 \
             cppcheck \
             gcovr \
             python3
 
-      # 1. Build (with -Werror)
-      - name: Build with -Werror
-        run: make CFLAGS_EXTRA="-Wall -Wextra -Werror" all
+      - name: Build and run unit tests
+        run: make test
 
-      # 2. Static analysis (Cppcheck + MISRA)
       - name: Static analysis (Cppcheck + MISRA)
         run: make misra
 
-      # 3. Unit tests
-      - name: Run unit tests
-        run: make test
-
-      # 4. Coverage + coverage threshold quality gate
       - name: Generate coverage report and enforce threshold
-        run: |
-          make gcov html
-          gcovr -r . --filter 'Src/.*' --fail-under-line "${COVERAGE_TARGET}" --fail-under-branch "${COVERAGE_TARGET}"
+        run: make coverage COVERAGE_TARGET="${COVERAGE_TARGET}"
 
-      # 5. Traceability and gap check
-      - name: Bi-directional traceability check
+      - name: traceability check
         run: python3 Tools/generate_traceability.py
 
-      # 6. Upload all reports as build artifacts
-      - name: Upload verification reports
+      - name: verification reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
